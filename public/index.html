@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#142b49">
+<meta name="description" content="CyberQuest — petualangan tiga dimensi untuk memahami dampak sosial informatika dan keamanan siber.">
+<title>CyberQuest · Misi Penjaga Dunia Digital</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="game" class="game">
+<header class="topbar">
+  <a class="brand" href="./" aria-label="CyberQuest" onclick="return false"><img src="favicon.svg" alt=""><span>CYBER<span>QUEST</span><small> DIGITAL ADVENTURE</small></span></a>
+  <div class="top-stats">
+    <div class="stat"><span class="stat-icon xp">ϟ</span><div><small>ENERGI XP</small><b id="xp">0</b></div></div>
+    <div class="stat"><span class="stat-icon crystal">◆</span><div><small>KRISTAL</small><b><span id="crystal">0</span><span class="muted">/12</span></b></div></div>
+    <div class="stat level"><span class="stat-icon shield">⬡</span><div><small>LEVEL</small><b id="level">Pemula</b></div></div>
+  </div>
+  <div class="header-actions"><button id="sound" class="icon-btn" aria-label="Suara" title="Aktif/nonaktifkan suara">♪</button><button id="help" class="icon-btn" aria-label="Panduan permainan" title="Panduan">?</button><button class="profile" id="profile"><span class="avatar">◉</span><span id="player-name">Siswa</span><span class="muted">⌄</span></button></div>
+</header>
+<main class="game-layout">
+  <section class="world" id="world" aria-label="Peta 3D CyberQuest">
+    <canvas id="scene" aria-label="Dunia virtual tiga dimensi"></canvas>
+    <div class="world-fallback" id="fallback" hidden><h2>Mode peta ringan</h2><p>WebGL tidak tersedia pada perangkat ini. Pilih misi untuk tetap belajar dan mengerjakan asesmen.</p><div id="fallback-grid"></div></div>
+    <div class="world-top"><div class="location"><span class="live-dot"></span> <span>SEKTOR 01 / DIGITAL ISLAND</span></div><h1>Jelajahi Dunia Digital</h1><p>Temui robot penjaga di setiap zona untuk memulihkan inti keamanan.</p></div>
+    <div id="markers" class="markers" aria-label="Penanda zona"></div>
+    <div class="interaction" id="interaction" hidden><button id="interact" class="interact"><kbd>E</kbd> <span id="interact-label">Interaksi</span></button></div>
+    <div class="world-bottom">
+      <div class="control-panel">
+        <div class="dpad" aria-label="Kontrol arah">
+          <button data-dir="arrowup" class="up" aria-label="Maju">▲</button>
+          <button data-dir="arrowleft" class="left" aria-label="Kiri">◀</button><button data-dir="arrowdown" class="down" aria-label="Mundur">▼</button><button data-dir="arrowright" class="right" aria-label="Kanan">▶</button>
+        </div>
+        <div class="control-copy"><b>KONTROL ROBOT</b><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / panah</span><small>Ketuk penanda untuk berjalan.</small></div>
+      </div>
+      <div class="world-caption"><span>✦</span><div><b id="tip-title">Misi Penjaga Dunia Digital</b><small id="tip">Kumpulkan kristal energi sambil menjelajahi pulau!</small></div></div>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </section>
+  <aside class="sidebar" aria-label="Daftar misi">
+    <div class="side-head"><div class="overline"><span class="tiny-dot"></span> OPERASI CYBERQUEST</div><h2>Log Misi <span class="tag" id="completed-tag">0/4</span></h2><div class="progress-meta"><span>Progres petualangan</span><b id="progress-label">0%</b></div><div class="progress-track"><div id="progress-bar"></div></div></div>
+    <div class="mission-list" id="mission-list"></div>
+    <div class="boss-card" id="boss-card"><span class="boss-icon">⬡</span><div><small>ASESMEN AKHIR</small><b id="boss-title">Cyber Core</b><span id="boss-desc">Selesaikan 4 misi untuk membuka.</span></div><button id="boss-button" disabled aria-label="Asesmen akhir">⌑</button></div>
+    <button class="secondary result-link" id="results" disabled>▤ &nbsp; Laporan hasil belajar</button>
+    <div class="sidebar-footer"><span>INFORMATIKA</span><span>✦ &nbsp; DSI + KEAMANAN SIBER</span></div>
+  </aside>
+</main>
+<footer class="game-footer"><span><span class="tiny-dot"></span> SISTEM ONLINE LOKAL</span><span>Belajar · Jelajah · Lindungi</span><span>CYBERQUEST v1.0</span></footer>
+</div>
+<dialog id="modal" aria-labelledby="modal-title"><div id="modal-content"></div></dialog>
+<noscript><div class="noscript">CyberQuest memerlukan JavaScript. Aktifkan JavaScript pada browser dan muat ulang.</div></noscript>
+<script type="module" src="app.js"></script>
+</body></html>
